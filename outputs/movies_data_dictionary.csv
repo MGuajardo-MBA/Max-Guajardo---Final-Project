@@ -1,0 +1,12 @@
+column_name,data_type,description,source,transformation_or_derivation,notes_or_concerns
+movieId,int64,MovieLens movie ID,movies_metadata.csv,Used to join the rating summary,One unique ID per movie
+title,str,Movie title,movies_metadata.csv,Copied from the file,Helps identify the movie
+primary_genre,str,Main genre listed for the movie,movies_metadata.csv,Copied from the file,Some genres are missing
+release_year,int64,Year the movie came out,movies_metadata.csv,Used the year listed in the file,Can be used to order movies by year
+runtime,float64,Movie length in minutes,movies_metadata.csv,Copied from the file,Check zero values before modeling
+budget,int64,Reported production budget,movies_metadata.csv,Copied from the file,A zero may mean the budget was unreported
+director,str,Name of the director,credits_curated.csv,Joined using tmdbId,Some names are missing
+top_cast,str,Main cast members,credits_curated.csv,Joined using tmdbId,Some cast lists are missing
+keywords_list,str,Words that describe the movie,keywords_curated.csv,Joined using tmdbId,Missing for about 8.4% of movies
+user_rating_count,float64,Number of MovieLens ratings,ratings.csv,Counted ratings for each movieId,Used to decide which movies get a target
+high_user_rating,Int64,Whether the movie had a high average rating,ratings.csv,"1 for an average of 3.75 or higher, 0 for a lower average",Blank when the movie has fewer than 20 ratings
